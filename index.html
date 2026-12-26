@@ -47,7 +47,7 @@ main ul{margin:0;padding-left:1.2em}main li{margin:8px 0}
  <div class="etapes" id="ordi" hidden><b>Ouvre cette page sur ton téléphone</b><p style="margin:6px 0 0"><span id="adresse" style="overflow-wrap:anywhere"></span></p></div>
  <div class="etapes" id="fait" hidden role="status"><b>Installation lancée</b><p style="margin:6px 0 0">Dans quelques secondes, Mes pleins sera avec tes autres applications. Ouvre-la depuis son icône.</p></div>
  <p style="margin-top:14px">Gratuit, sans compte et sans publicité.</p>
-</div><figure><figcaption>Exemple avec des montants fictifs</figcaption><img class="clair" src="apercu.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"><img class="sombre" src="apercu-sombre.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"></figure></div></div>
+</div><figure><figcaption>Exemple avec des montants fictifs</figcaption><img class="clair" src="ecran-clair.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"><img class="sombre" src="ecran-sombre.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"></figure></div></div>
 <main class="l">
  <section><h2>Ce que fait l'application</h2><dl>
   <div><dt>Le total du mois</dt><dd>Carburant payé, montant hors taxes et TVA à récupérer.</dd></div>
@@ -79,6 +79,6 @@ addEventListener('appinstalled',()=>{montre('fait');$('installer').hidden=true})
 $('installer').onclick=async()=>{
  if(!invite)return montre(android?'autre':'ordi');
  const i=invite;invite=null;i.prompt();if((await i.userChoice).outcome==='accepted'){montre('fait');$('installer').hidden=true}};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 }
 </script></body></html>

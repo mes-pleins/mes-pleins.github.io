@@ -317,7 +317,7 @@ if(!installee&&location.protocol==='https:'){
  if(/iPhone|iPad/.test(navigator.userAgent)){$('avisInstall').hidden=false;$('txtInstall').textContent="Dans Safari, appuie sur Partager puis « Sur l'écran d'accueil ». Ouvre ensuite l'application depuis son icône."}
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('avisInstall').hidden=$('bInstall').hidden=false;$('txtInstall').textContent="Elle s'ouvrira depuis son icône, même sans réseau.";$('bInstall').onclick=()=>{e.prompt();$('avisInstall').hidden=true}});
 }
-if(!appli&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register("../sw.js").catch(()=>{});
+if(!appli&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register("../sw.js").then(r=>r.update()).catch(()=>{});
 ouvre().then(b=>{base=b;return recharge()}).catch(e=>{console.error(e);dessine();$('bAjout').disabled=true;toast("Le stockage est bloqué dans ce navigateur (navigation privée ?). L'application ne peut pas enregistrer.")});
 }
 </script></body></html>

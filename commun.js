@@ -9,6 +9,9 @@ window.theme={get choix(){return choix},get sombre(){return r.dataset.theme==='s
  change(c){choix=c;try{localStorage.setItem('theme',c)}catch{}applique();dispatchEvent(new Event('theme'))}};
 nuit.addEventListener?.('change',()=>{applique();dispatchEvent(new Event('theme'))});
 applique();
+// Nouvelle version installée : recharge la page tout de suite, sauf pendant une saisie
+const sw=!window.AndroidApp&&navigator.serviceWorker;
+if(sw?.controller){let fait=false;sw.addEventListener('controllerchange',()=>{if(!fait&&!document.querySelector('dialog[open]')){fait=true;location.reload()}})}
 const SCENE=`<svg viewBox="0 0 390 120" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true">
 <circle class="astre soleil" cx="318" cy="22" r="17"/><path class="astre lune" d="M326 6a17 17 0 1 0 9 22 14 14 0 0 1-9-22z"/>
 <g class="etoiles"><circle cx="40" cy="6" r="1.4"/><circle cx="96" cy="26" r="1"/><circle cx="158" cy="4" r="1.3"/><circle cx="214" cy="20" r="1"/><circle cx="262" cy="-8" r="1.5"/><circle cx="366" cy="-14" r="1.2"/><circle cx="-60" cy="12" r="1.4"/><circle cx="-190" cy="-4" r="1.2"/><circle cx="450" cy="10" r="1.3"/><circle cx="560" cy="-10" r="1.2"/></g>
