@@ -1,0 +1,16 @@
+/* Couleurs et paysage communs. Clair : la route de jour. Sombre : la même route de nuit. */
+@font-face{font-family:Overpass;src:url(police.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#f1f5f3;--carte:#fff;--ink:#0e2c35;--doux:#50676d;--trait:#dbe4e2;--champ:#eef3f2;--ciel1:#bfe3ec;--ciel2:#e6f4f0;--haut:#0b303a;--pastille:#ffffffa6;--vif:#ff6b35;--surVif:#200d04;--tva:#b0380b;--alerte:#b3380a;--barre:#8fbcc4;--actif:#fff;--ombre:0 1px 2px #0e2c3514,0 10px 28px #0e2c351a;
+--loin:#a9d0c9;--pres:#7fb5a4;--route:#4a5f66;--ligne:#f3f7f5;--astre:#ffc93c}
+[data-theme=sombre]{color-scheme:dark;--bg:#0a171d;--carte:#12252d;--ink:#eaf3f4;--doux:#9bb3b9;--trait:#223b45;--champ:#1b323b;--ciel1:#081c26;--ciel2:#17485a;--haut:#f0f8f9;--pastille:#ffffff1f;--tva:#ffb18e;--alerte:#ff9f77;--barre:#3f7482;--actif:#2c5562;--ombre:0 12px 30px #0006;
+--loin:#143c4a;--pres:#0e2d38;--route:#0a1a20;--ligne:#5c7780;--astre:#f4ecd0}
+h1,h2,.num,.chiffre,.titre{font-family:Overpass,system-ui,sans-serif}
+.scene{pointer-events:none;line-height:0}.scene svg{display:block;width:100%;height:100%}
+.astre{fill:var(--astre)}.lune,.etoiles,.phare,.halo{display:none}.nuages{fill:#fff;opacity:.85}
+.loin{fill:var(--loin)}.pres{fill:var(--pres)}.route{fill:var(--route)}.ligne{stroke:var(--ligne);stroke-width:1.6;stroke-dasharray:16 12;fill:none}
+.ombre{fill:#0002}.poteau{fill:#dfe9e8}.toit{fill:#fff}.bande{fill:var(--vif)}.pompe{fill:#0d4a56}.ecran{fill:#d9f1ee}.tuyau{fill:none;stroke:#0e2c35;stroke-width:2}
+.caisse{fill:#fff}.cabine{fill:var(--vif)}.vitre{fill:#bfe3ec}.filet{fill:#0d4a56}.feu{fill:#ffe7a3}.roue{fill:#1c2b30}.moyeu{fill:#b9c8ca}
+[data-theme=sombre] :is(.lune,.etoiles,.phare,.halo){display:block}[data-theme=sombre] :is(.nuages,.soleil){display:none}
+[data-theme=sombre] .etoiles{fill:#dfeef0}[data-theme=sombre] .phare{fill:#ffe7a3;opacity:.3}[data-theme=sombre] .halo{fill:#ffe7a3;opacity:.2}
+[data-theme=sombre] .toit{fill:#cfdcde}[data-theme=sombre] .poteau{fill:#8fa6ab}[data-theme=sombre] .caisse{fill:#d3dfe0}[data-theme=sombre] .vitre{fill:#26586a}[data-theme=sombre] .pompe{fill:#1f7083}[data-theme=sombre] .ecran{fill:#ffe7a3}[data-theme=sombre] .tuyau{stroke:#8fa6ab}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

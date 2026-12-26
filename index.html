@@ -3,35 +3,40 @@
 <title>Mes pleins</title>
 <meta name="description" content="Suivre ses dépenses de carburant, calculer la TVA à récupérer et garder les reçus en photo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d4a56">
+<meta name="theme-color" content="#bfe3ec">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mes pleins">
 <meta property="og:title" content="Mes pleins"><meta property="og:description" content="Carburant payé, TVA à récupérer et photos des reçus, sur ton téléphone.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="commun.css"><script src="commun.js"></script>
 <style>
-:root{--bg:#fff;--ink:#10292f;--doux:#54696e;--trait:#d5dfe1}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1d21;--ink:#e9f3f4;--doux:#9db4b8;--trait:#29444a}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-.l{max-width:1000px;margin:auto;padding-inline:20px}
-.haut{background:#0d4a56;color:#fff;overflow:hidden}
-.haut .l{display:grid;grid-template-columns:1fr;gap:28px;padding-top:32px}
-h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:0 0 12px}
-h2{font-size:24px;line-height:1.2;margin:0 0 12px}
-.haut p{margin:0 0 18px;max-width:34em}
-.b{display:block;width:100%;max-width:360px;min-height:58px;border:0;border-radius:12px;background:#ff6b35;color:#1c0d06;font-family:inherit;font-size:20px;font-weight:700;padding:16px 20px;text-align:center;text-decoration:none;cursor:pointer}
-:focus-visible{outline:3px solid #ffb596;outline-offset:3px}
-.haut a{color:#ffb596}
-.etapes{background:#fff;color:#10292f;border-radius:14px;padding:16px 18px;max-width:440px;margin-bottom:18px}
-.etapes ol{margin:8px 0 0;padding-left:1.3em}.etapes li{margin:8px 0}.etapes svg{width:22px;height:22px;vertical-align:-4px}
-figure{margin:0 auto -90px;width:min(290px,78vw)}
-figure img{display:block;width:100%;height:auto;border:8px solid #06262d;border-radius:32px;background:#fff}
-figcaption{font-size:14px;color:#cfe3e6;text-align:center;margin-bottom:8px}
-main section{padding-block:36px;border-bottom:1px solid var(--trait)}
-dl{display:grid;grid-template-columns:1fr;gap:18px 40px;margin:0}dt{font-weight:700}dd{margin:2px 0 0;color:var(--doux)}
+.l{max-width:1040px;margin:auto;padding-inline:20px}
+.haut{position:relative;background:linear-gradient(var(--ciel1),var(--ciel2));color:var(--haut);overflow:hidden}
+.haut .l{position:relative;display:grid;grid-template-columns:1fr;gap:26px;padding-top:20px}
+.haut .scene{position:absolute;inset:auto 0 0;height:170px}
+#bTheme{position:absolute;top:16px;right:20px;z-index:1;width:46px;height:46px;border:0;border-radius:50%;background:var(--pastille);color:inherit;display:grid;place-items:center;cursor:pointer}
+#bTheme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(42px,11vw,64px);font-weight:800;line-height:1.05;margin:6px 60px 10px 0}
+h2{font-size:27px;font-weight:800;line-height:1.2;margin:0 0 16px}
+.haut p{margin:0 0 20px;max-width:32em}
+.b{display:block;width:100%;max-width:360px;min-height:60px;border:0;border-radius:30px;background:var(--vif);color:var(--surVif);font-family:inherit;font-size:20px;font-weight:700;padding:14px 20px;cursor:pointer;box-shadow:0 8px 22px #ff6b3547}
+:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+.etapes{background:var(--carte);color:var(--ink);border-radius:20px;box-shadow:var(--ombre);padding:16px 18px;max-width:440px;margin-bottom:18px}
+.etapes ol{margin:8px 0 0;padding-left:1.3em}.etapes li{margin:8px 0}.etapes li svg{width:22px;height:22px;vertical-align:-4px}
+figure{margin:0 auto -60px;width:min(290px,78vw)}
+figure img{display:block;width:100%;height:auto;border:8px solid #06202a;border-radius:36px;box-shadow:0 18px 44px #0005}
+[data-theme=sombre] figure img{border-color:#35535e}
+figcaption{font-size:14px;text-align:center;margin-bottom:8px}
+[data-theme=clair] .sombre,[data-theme=sombre] .clair{display:none!important}
+main section{padding-block:36px}
+dl{display:grid;grid-template-columns:1fr;gap:12px;margin:0}dl div{background:var(--carte);border-radius:20px;box-shadow:var(--ombre);padding:18px 20px}dt{font-weight:700}dd{margin:4px 0 0;color:var(--doux)}
 main ul{margin:0;padding-left:1.2em}main li{margin:8px 0}
-@media(min-width:760px){.haut .l{grid-template-columns:1.2fr 1fr;padding-top:56px}figure{margin-right:0}dl{grid-template-columns:1fr 1fr}}
+.deux{display:grid;gap:36px}main .deux section{padding:0}main .deux{padding-block:0 40px}
+@media(max-width:759px){.haut .scene :is(.station,.camion){display:none}}
+@media(min-width:760px){.haut .l{grid-template-columns:1.2fr 1fr;padding-top:56px;min-height:520px}.haut .scene{height:240px;right:36%}figure{margin-right:20px}dl,.deux{grid-template-columns:1fr 1fr}#bTheme{right:28px}}
 </style></head><body>
-<div class="haut"><div class="l"><div>
+<div class="haut"><button id="bTheme"></button><div class="scene"></div><div class="l"><div>
  <h1>Mes pleins</h1>
  <p>Note chaque plein, prends le reçu en photo et vois ce que tu as payé dans le mois, avec la TVA à récupérer.</p>
  <button class="b" id="installer">Installer</button>
@@ -42,20 +47,20 @@ main ul{margin:0;padding-left:1.2em}main li{margin:8px 0}
  <div class="etapes" id="ordi" hidden><b>Ouvre cette page sur ton téléphone</b><p style="margin:6px 0 0"><span id="adresse" style="overflow-wrap:anywhere"></span></p></div>
  <div class="etapes" id="fait" hidden role="status"><b>Installation lancée</b><p style="margin:6px 0 0">Dans quelques secondes, Mes pleins sera avec tes autres applications. Ouvre-la depuis son icône.</p></div>
  <p style="margin-top:14px">Gratuit, sans compte et sans publicité.</p>
-</div><figure><figcaption>Exemple avec des montants fictifs</figcaption><img src="apercu.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"></figure></div></div>
+</div><figure><figcaption>Exemple avec des montants fictifs</figcaption><img class="clair" src="apercu.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"><img class="sombre" src="apercu-sombre.png" width="390" height="700" alt="Écran de l'application : total payé dans le mois, TVA à récupérer et liste des pleins"></figure></div></div>
 <main class="l">
  <section><h2>Ce que fait l'application</h2><dl>
   <div><dt>Le total du mois</dt><dd>Carburant payé, montant hors taxes et TVA à récupérer.</dd></div>
   <div><dt>Les reçus en photo</dt><dd>Chaque photo est rangée avec son plein, à la bonne date.</dd></div>
   <div><dt>L'envoi au comptable</dt><dd>Un PDF du mois avec les reçus, ou un tableau pour Excel.</dd></div>
   <div><dt>L'usage sans réseau</dt><dd>Une fois installée, elle s'ouvre et enregistre sans connexion.</dd></div></dl></section>
- <section><h2>Où vont les données</h2><ul>
+ <div class="deux"><section><h2>Où vont les données</h2><ul>
   <li>Les pleins et les photos restent sur le téléphone. Rien n'est envoyé en ligne.</li>
   <li>Si le téléphone est perdu, elles le sont aussi. Dans Réglages, « Créer une sauvegarde » donne un fichier à garder ailleurs.</li></ul></section>
- <section style="border:0"><h2>À savoir sur la TVA</h2><ul>
+ <section><h2>À savoir sur la TVA</h2><ul>
   <li>Le calcul est prévu pour des véhicules utilitaires en France : 100 % de la TVA du carburant est comptée.</li>
   <li>Une entreprise en franchise de TVA ne récupère rien.</li>
-  <li>Garde aussi les reçus papier et fais valider le montant par le comptable.</li></ul></section>
+  <li>Garde aussi les reçus papier et fais valider le montant par le comptable.</li></ul></section></div>
 </main>
 <footer class="l" style="padding-block:24px;font-size:15px;border-top:1px solid var(--trait)">© 2026 Mes pleins, tous droits réservés. <a style="color:inherit" href="conditions.html">Conditions d'utilisation et mentions légales</a></footer>
 <script>
@@ -65,6 +70,8 @@ const ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints
 let invite;
 const montre=i=>{for(const x of ['iphone','autre','ordi','fait'])$(x).hidden=x!==i};
 $('adresse').textContent=location.host+location.pathname;
+const montreTheme=()=>{const s=theme.sombre;$('bTheme').setAttribute('aria-label',s?'Passer au thème clair':'Passer au thème sombre');$('bTheme').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(s?'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>':'<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>')+'</svg>'};
+$('bTheme').onclick=()=>theme.change(theme.sombre?'clair':'sombre');addEventListener('theme',montreTheme);montreTheme();
 // L'iPhone n'autorise aucun bouton d'installation : les étapes remplacent le bouton
 if(ios){$('installer').hidden=true;montre('iphone')}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e});

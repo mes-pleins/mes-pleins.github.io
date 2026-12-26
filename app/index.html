@@ -2,95 +2,109 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Mes pleins</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d4a56">
+<meta name="theme-color" content="#bfe3ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mes pleins">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icone-180.png"><link rel="icon" href="../icone-192.png">
+<link rel="stylesheet" href="../commun.css"><script src="../commun.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#10292f;--doux:#54696e;--trait:#d5dfe1;--champ:#f2f6f6;--petrole:#0d4a56;--vif:#ff6b35;--alerte:#b3380a;--bord:transparent}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1d21;--ink:#e9f3f4;--doux:#9db4b8;--trait:#29444a;--champ:#143037;--alerte:#ff9a70;--bord:#4b8792}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--champ);cursor:pointer;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:14px;padding:10px 16px;background:var(--champ);cursor:pointer;font-weight:600;transition:transform .12s}
+button:active{transform:scale(.98)}
 :focus-visible{outline:3px solid var(--vif);outline-offset:2px}
-.fort{background:var(--vif);color:#1c0d06}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-5px}
+.fort{background:var(--vif);color:var(--surVif)}
 .large{max-width:640px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 [hidden]{display:none!important}
-header{background:var(--petrole);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 22px}
-header button{background:#ffffff1f;color:#fff}
+header{position:relative;background:linear-gradient(var(--ciel1),var(--ciel2));color:var(--haut);padding-top:calc(12px + env(safe-area-inset-top));overflow:hidden}
+header button{background:var(--pastille);width:46px;padding:0;display:grid;place-items:center;border-radius:50%}
 .barre{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.barre h1{font-size:18px;margin:0}
-.mois{display:flex;align-items:center;gap:8px;margin:14px 0}
-.mois strong{flex:1;text-align:center;font-size:19px}.mois strong::first-letter{text-transform:uppercase}
-.mois button{width:48px;font-size:22px;padding:0}.mois button:disabled{opacity:.35}
+.barre h1{font-size:24px;font-weight:800;margin:0;padding-top:4px;flex:1}
+.mois{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.mois strong{flex:1;text-align:center;font-size:20px;font-weight:700;padding-top:3px}.mois strong::first-letter{text-transform:uppercase}
+.mois button:disabled{opacity:.35}
+header .scene{height:150px;margin-top:4px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.compteur{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.compteur+.compteur{border-top:1px solid #ffffff38;margin-top:8px;padding-top:8px}
-.compteur .num{font-size:clamp(28px,9vw,40px);font-weight:700;line-height:1.1}
-.tva .num{color:#ffb596}
-.detail{margin:10px 0 0;color:#cfe3e6;font-size:15px}
-main{padding-top:18px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-.avis{border:1px solid var(--trait);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
-.avis button{margin-top:8px}
-h2{font-size:18px;margin:22px 0 8px}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.carte{background:var(--carte);border-radius:20px;box-shadow:var(--ombre)}
+.cadran{position:relative;margin-top:-9px;padding:18px 18px 14px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.cadran div+div{border-left:1px solid var(--trait);padding-left:16px}
+.cadran span{display:block;color:var(--doux);font-size:14px}
+.cadran .num{color:var(--ink);font-size:clamp(22px,7.2vw,34px);font-weight:800;line-height:1.15;padding-top:6px;letter-spacing:-.01em}
+.cadran .tva .num{color:var(--tva)}
+.detail{grid-column:1/-1;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+.avis{padding:14px 16px;margin:14px 0 0;font-size:15px}
+.avis button{margin-top:10px}
+h2{font-size:19px;font-weight:800;margin:28px 0 10px}
 ul{list-style:none;margin:0;padding:0}
-.plein{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--trait);padding:10px 0;font-weight:400}
-.plein img,.vide{width:52px;height:60px;object-fit:cover;border-radius:6px;background:var(--champ)}
-.vide{display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.15;color:var(--alerte);border:1px dashed currentColor}
-.plein b{display:block}.plein small{color:var(--doux);font-size:14px;overflow-wrap:anywhere}.plein .d{text-align:right}
-.rien{color:var(--doux);padding:18px 0}
-.barres{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
-.barres button{background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:120px;font-size:13px;font-weight:400}
-.barres i{display:block;background:var(--petrole);border-radius:5px 5px 0 0;min-height:2px;margin:3px 0;outline:1px solid var(--bord)}
-.barres [aria-current] i{background:var(--vif)}
+#liste{padding:4px 14px}
+.plein{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:8px;padding:12px 0;font-weight:400}
+li+li .plein{border-top:1px solid var(--trait);border-radius:0}
+.plein img,.vide{width:50px;height:58px;object-fit:cover;border-radius:10px;background:var(--champ)}
+.plein img,.photos img{border:1px solid var(--trait)}
+.vide{display:grid;place-items:center;align-content:center;text-align:center;font-size:12px;line-height:1.1;color:var(--alerte);border:1px dashed currentColor}
+.plein b{display:block}.plein b.num{font-size:18px;padding-top:3px}.plein small{color:var(--doux);font-size:14px;overflow-wrap:anywhere}.plein .d{text-align:right}.plein small.num{overflow-wrap:normal}
+.rien{color:var(--doux);padding:22px 4px;text-align:center}.rien .i{display:block;width:44px;height:44px;margin:0 auto 10px;stroke-width:1.4;color:var(--tva)}
+.barres{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;padding:16px 14px 10px}
+.barres button{background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:132px;font-size:13px;font-weight:400;border-radius:8px}
+.barres i{display:block;background:var(--barre);border-radius:8px 8px 3px 3px;min-height:4px;margin:4px 0}
+.barres [aria-current]{font-weight:700}.barres [aria-current] i{background:var(--vif)}
 .actions{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.ajout{position:fixed;inset:auto 0 0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--trait)}
-.ajout button{width:100%;min-height:54px;font-size:18px}
+.actions button{background:var(--carte);box-shadow:var(--ombre);min-height:84px;display:grid;justify-items:start;gap:6px;text-align:left;border-radius:18px;padding:14px}
+.actions .i{color:var(--tva)}.actions button:disabled{opacity:.5;box-shadow:none}
+.ajout{position:fixed;inset:auto 0 0;padding:26px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}
+.ajout button{width:100%;min-height:58px;font-size:18px;border-radius:29px;box-shadow:0 8px 22px #ff6b3547;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:10px}
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+dialog[open]{animation:monte .22s ease-out}@keyframes monte{from{transform:translateY(28px);opacity:0}}
 dialog .large{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-dialog h2{margin:0;font-size:20px}
-label{display:block;font-weight:600;margin-top:14px}
-input:not([type=file]),select,textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;background:var(--champ);-webkit-appearance:none;appearance:none}
-#ttc{font-size:28px;font-weight:700}
+dialog h2{margin:0;font-size:22px;padding-top:3px}
+label{display:block;font-weight:600;margin-top:16px}
+input:not([type=file],[type=radio]),select{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:1px solid var(--trait);border-radius:14px;background:var(--carte);-webkit-appearance:none;appearance:none}
+#ttc{font:800 32px/1.2 Overpass,system-ui,sans-serif;padding-top:16px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.aide{color:var(--doux);font-size:14px;font-weight:400;margin:4px 0 0}
+.aide{color:var(--doux);font-size:14px;font-weight:400;margin:6px 0 0}
 .erreur{color:var(--alerte);font-weight:600;margin:14px 0 0}
 .erreur:empty{display:none}
 .photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.plein img,.photos img{border:1px solid var(--trait)}
-.photos div{position:relative}.photos img{width:104px;height:138px;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
+.photos img{width:104px;height:138px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
 .photos div button{display:block;width:100%;margin-top:4px;font-size:14px;padding:6px}
-.prise{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.prise label{margin:0;min-height:54px;display:grid;place-items:center;text-align:center;border-radius:10px;background:var(--petrole);color:#fff;cursor:pointer;padding:8px}
+.prise{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative}
+.prise label{margin:0;min-height:92px;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;border-radius:18px;background:#0d4a56;color:#fff;cursor:pointer;padding:10px}
+.prise label+label{background:var(--carte);color:inherit;border:1px solid var(--trait)}
 .prise label:focus-within{outline:3px solid var(--vif);outline-offset:2px}
 .prise input{position:absolute;opacity:0;width:1px;height:1px}
 .bas{display:grid;gap:10px;margin-top:20px}
+.bas button:not(.fort),dialog .barre button{background:var(--carte);border:1px solid var(--trait)}
+.choix{border:0;padding:4px;margin:10px 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--champ);border-radius:16px}
+.choix label{margin:0;min-height:46px;display:grid;place-items:center;border-radius:12px;cursor:pointer}
+.choix input{position:absolute;opacity:0}.choix label:has(:checked){background:var(--actif);box-shadow:var(--ombre)}.choix label:has(:focus-visible){outline:3px solid var(--vif)}
+#reglages h2:not(.barre h2){margin-top:28px;font-size:19px}
 #zoom{background:#000}#zoom img{width:100%;display:block}#zoom button{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;background:#fff;color:#000}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#toast button{background:none;text-decoration:underline}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--ombre)}
+#toast button{background:none;text-decoration:underline;padding-block:0;min-height:30px}
 </style></head><body>
 <header><div class="large">
- <div class="barre"><h1>Mes pleins</h1><button id="bReglages">Réglages</button></div>
- <div class="mois"><button id="prec" aria-label="Mois précédent">‹</button><strong id="nomMois"></strong><button id="suiv" aria-label="Mois suivant">›</button></div>
- <div class="compteur"><span>Carburant payé (TTC)</span><span class="num" id="tTTC"></span></div>
- <div class="compteur tva"><span>TVA à récupérer</span><span class="num" id="tTVA"></span></div>
- <p class="detail" id="detail"></p>
-</div></header>
+ <div class="barre"><h1>Mes pleins</h1><button id="bTheme"></button><button id="bReglages" aria-label="Réglages"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button></div>
+ <div class="mois"><button id="prec" aria-label="Mois précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button><strong id="nomMois" class="titre"></strong><button id="suiv" aria-label="Mois suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5l7 7-7 7"/></svg></button></div>
+</div><div class="scene"></div></header>
 <main class="large">
- <div class="avis" id="avisInstall" hidden><b>Installe l'application avant de saisir tes pleins.</b><br><span id="txtInstall"></span><br><button id="bInstall" hidden>Installer</button></div>
- <div class="avis" id="avisSauv" hidden><span id="txtSauv"></span><br><button id="bSauv1">Sauvegarder maintenant</button></div>
- <ul id="liste"></ul>
- <h2>Six derniers mois</h2><div class="barres" id="barres"></div>
+ <section class="cadran carte" aria-label="Total du mois"><div><span>Carburant payé TTC</span><span class="num" id="tTTC"></span></div><div class="tva"><span>TVA à récupérer</span><span class="num" id="tTVA"></span></div><p class="detail" id="detail"></p></section>
+ <div class="avis carte" id="avisInstall" hidden><b>Installe l'application avant de saisir tes pleins.</b><br><span id="txtInstall"></span><br><button id="bInstall" hidden>Installer</button></div>
+ <div class="avis carte" id="avisSauv" hidden><span id="txtSauv"></span><br><button id="bSauv1">Sauvegarder maintenant</button></div>
+ <h2>Pleins du mois</h2>
+ <ul id="liste" class="carte"></ul>
+ <h2>Six derniers mois</h2><div class="barres carte" id="barres"></div>
  <h2>Envoyer le mois au comptable</h2>
- <div class="actions"><button id="bPDF">PDF avec les reçus</button><button id="bCSV">Tableau pour Excel</button></div>
+ <div class="actions"><button id="bPDF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></svg>PDF avec les reçus</button><button id="bCSV"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>Tableau pour Excel</button></div>
 </main>
-<div class="ajout"><div class="large"><button class="fort" id="bAjout">Ajouter un plein</button></div></div>
+<div class="ajout"><div class="large"><button class="fort" id="bAjout"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un plein</button></div></div>
 
 <dialog id="fiche" aria-labelledby="titreFiche"><form class="large" id="form" novalidate>
  <div class="barre"><h2 id="titreFiche"></h2><button type="button" data-ferme>Fermer</button></div>
- <div class="prise"><label>Photographier le reçu<input type="file" id="cam" accept="image/*" capture="environment"></label><label>Choisir une photo<input type="file" id="gal" accept="image/*" multiple></label></div>
+ <div class="prise"><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Photographier le reçu<input type="file" id="cam" accept="image/*" capture="environment"></label><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg>Choisir une photo<input type="file" id="gal" accept="image/*" multiple></label></div>
  <div class="photos" id="photos"></div>
  <label for="ttc">Montant payé TTC (€)</label><input id="ttc" inputmode="decimal" autocomplete="off" placeholder="0,00">
  <div class="duo"><div><label for="tva">Dont TVA (€)</label><input id="tva" inputmode="decimal" autocomplete="off"></div><div><label for="date">Date</label><input id="date" type="date"></div></div>
@@ -106,10 +120,13 @@ input:not([type=file]),select,textarea{display:block;width:100%;min-height:48px;
 <dialog id="reglages" aria-labelledby="titreReg"><div class="large">
  <div class="barre"><h2 id="titreReg">Réglages</h2><button type="button" data-ferme>Fermer</button></div>
  <label for="nom">Nom ou entreprise</label><input id="nom" autocomplete="organization"><p class="aide">Affiché en haut du PDF.</p>
- <h2 style="margin-top:26px">Sauvegarde</h2>
+ <h2>Apparence</h2>
+ <fieldset class="choix" id="apparence" aria-label="Apparence"><label><input type="radio" name="theme" value="auto">Auto</label><label><input type="radio" name="theme" value="clair">Clair</label><label><input type="radio" name="theme" value="sombre">Sombre</label></fieldset>
+ <p class="aide">Auto suit le réglage du téléphone.</p>
+ <h2>Sauvegarde</h2>
  <p>Les pleins et les photos sont uniquement sur ce téléphone. S'il est perdu ou si l'application est supprimée, seul un fichier de sauvegarde permet de tout retrouver.</p>
  <div class="bas"><button id="bSauv2">Créer une sauvegarde</button><button id="bRest">Restaurer une sauvegarde</button><input type="file" id="fRest" accept=".json,application/json" hidden></div>
- <h2 style="margin-top:26px">À savoir sur la TVA</h2>
+ <h2>À savoir sur la TVA</h2>
  <p>Le calcul est prévu pour des véhicules utilitaires en France : 100 % de la TVA du carburant est comptée. Une entreprise en franchise de TVA ne récupère rien.</p>
  <p>Garde aussi les reçus papier : la photo sert de trace, elle ne remplace pas l'original. Le montant final est à valider avec le comptable.</p>
  <div class="bas"><button id="bCgu">Conditions d'utilisation</button></div>
@@ -154,9 +171,9 @@ function dessine(){
  $('nomMois').textContent=nomMois(mois);$('tTTC').textContent=eur(s.ttc);$('tTVA').textContent=eur(s.tva);
  $('suiv').disabled=mois>=jour().slice(0,7);
  $('detail').textContent=`${eur(s.ttc-s.tva)} hors taxes, ${l.length} plein${l.length>1?'s':''}${sans?`, ${sans} sans photo`:''}`;
- $('liste').innerHTML=l.map(p=>`<li><button class="plein" data-id="${esc(p.id)}">${p.mini?`<img alt="Reçu" src="${esc(p.mini)}">`:'<span class="vide">Sans photo</span>'}<span><b>${esc(fr(p.date))}</b><small>${[p.carb,p.station,p.veh].filter(Boolean).map(esc).join(', ')}</small></span><span class="d"><b class="num">${eur(p.ttc)}</b><small class="num">TVA ${eur(p.tva)}</small></span></button></li>`).join('')||'<li class="rien">Aucun plein ce mois-ci. Appuie sur « Ajouter un plein » et prends le reçu en photo.</li>';
+ $('liste').innerHTML=l.map(p=>`<li><button class="plein" data-id="${esc(p.id)}">${p.mini?`<img alt="Reçu" src="${esc(p.mini)}">`:'<span class="vide">Sans photo</span>'}<span><b>${esc(fr(p.date))}</b><small>${[p.carb,p.station,p.veh].filter(Boolean).map(esc).join(', ')}</small></span><span class="d"><b class="num">${eur(p.ttc)}</b><small class="num">TVA ${eur(p.tva)}</small></span></button></li>`).join('')||'<li class="rien"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l2 1.5L10 3l2 1.5L14 3l2 1.5L18 3v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21zM9 9h6M9 13h6"/></svg>Aucun plein ce mois-ci. Appuie sur « Ajouter un plein » et prends le reçu en photo.</li>';
  const ms=[-5,-4,-3,-2,-1,0].map(n=>decale(jour().slice(0,7),n)),t=ms.map(m=>somme(duMois(m)).ttc),max=Math.max(...t,1);
- $('barres').innerHTML=ms.map((m,i)=>`<button data-m="${m}"${m===mois?' aria-current="true"':''} aria-label="${esc(nomMois(m))}, ${eur(t[i])}"><span class="num">${Math.round(t[i]/100).toLocaleString('fr-FR')} €</span><i style="height:${t[i]/max*70}px"></i><span>${esc(nomMois(m,{month:'short'}))}</span></button>`).join('');
+ $('barres').innerHTML=ms.map((m,i)=>`<button data-m="${m}"${m===mois?' aria-current="true"':''} aria-label="${esc(nomMois(m))}, ${eur(t[i])}"><span class="num">${Math.round(t[i]/100).toLocaleString('fr-FR')} €</span><i style="height:${t[i]/max*76}px"></i><span>${esc(nomMois(m,{month:'short'}))}</span></button>`).join('');
  $('bPDF').disabled=$('bCSV').disabled=!l.length;
  for(const [d,k] of [['lVeh','veh'],['lSta','station']])$(d).innerHTML=[...new Set(pleins.map(p=>p[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
  const sv=Number(ls.get('sauvegarde')||0),vieux=pleins.length&&Date.now()-(sv||Math.min(...pleins.map(p=>p.cree)))>30*864e5;
@@ -274,6 +291,12 @@ $('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b)fiche(pleins.f
 $('barres').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mois=b.dataset.m;dessine();scrollTo(0,0)}};
 $('prec').onclick=()=>{mois=decale(mois,-1);dessine()};$('suiv').onclick=()=>{mois=decale(mois,1);dessine()};
 $('bReglages').onclick=()=>$('reglages').showModal();
+// Thème clair ou sombre (réglé dans commun.js)
+const montreTheme=()=>{const s=theme.sombre;$('bTheme').setAttribute('aria-label',s?'Passer au thème clair':'Passer au thème sombre');
+ $('bTheme').innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${s?'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>'}</svg>`;
+ for(const e of $('apparence').querySelectorAll('input'))e.checked=e.value===theme.choix};
+$('bTheme').onclick=()=>theme.change(theme.sombre?'clair':'sombre');$('apparence').onchange=e=>theme.change(e.target.value);
+addEventListener('theme',montreTheme);montreTheme();
 $('nom').value=ls.get('nom')||'';$('nom').oninput=e=>ls.set('nom',e.target.value.trim());
 document.querySelectorAll('[data-ferme]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
