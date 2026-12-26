@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mes pleins</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d4a56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mes pleins">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icone-180.png"><link rel="icon" href="../icone-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#10292f;--doux:#54696e;--trait:#d5dfe1;--champ:#f2f6f6;--petrole:#0d4a56;--vif:#ff6b35;--alerte:#b3380a;--bord:transparent}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d21;--ink:#e9f3f4;--doux:#9db4b8;--trait:#29444a;--champ:#143037;--alerte:#ff9a70;--bord:#4b8792}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--champ);cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--vif);outline-offset:2px}
+.fort{background:var(--vif);color:#1c0d06}
+.large{max-width:640px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+header{background:var(--petrole);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 22px}
+header button{background:#ffffff1f;color:#fff}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.barre h1{font-size:18px;margin:0}
+.mois{display:flex;align-items:center;gap:8px;margin:14px 0}
+.mois strong{flex:1;text-align:center;font-size:19px}.mois strong::first-letter{text-transform:uppercase}
+.mois button{width:48px;font-size:22px;padding:0}.mois button:disabled{opacity:.35}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.compteur{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.compteur+.compteur{border-top:1px solid #ffffff38;margin-top:8px;padding-top:8px}
+.compteur .num{font-size:clamp(28px,9vw,40px);font-weight:700;line-height:1.1}
+.tva .num{color:#ffb596}
+.detail{margin:10px 0 0;color:#cfe3e6;font-size:15px}
+main{padding-top:18px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.avis{border:1px solid var(--trait);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.avis button{margin-top:8px}
+h2{font-size:18px;margin:22px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+.plein{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--trait);padding:10px 0;font-weight:400}
+.plein img,.vide{width:52px;height:60px;object-fit:cover;border-radius:6px;background:var(--champ)}
+.vide{display:grid;place-items:center;text-align:center;font-size:13px;line-height:1.15;color:var(--alerte);border:1px dashed currentColor}
+.plein b{display:block}.plein small{color:var(--doux);font-size:14px;overflow-wrap:anywhere}.plein .d{text-align:right}
+.rien{color:var(--doux);padding:18px 0}
+.barres{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
+.barres button{background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:120px;font-size:13px;font-weight:400}
+.barres i{display:block;background:var(--petrole);border-radius:5px 5px 0 0;min-height:2px;margin:3px 0;outline:1px solid var(--bord)}
+.barres [aria-current] i{background:var(--vif)}
+.actions{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.ajout{position:fixed;inset:auto 0 0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--trait)}
+.ajout button{width:100%;min-height:54px;font-size:18px}
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+dialog .large{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+dialog h2{margin:0;font-size:20px}
+label{display:block;font-weight:600;margin-top:14px}
+input:not([type=file]),select,textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;background:var(--champ);-webkit-appearance:none;appearance:none}
+#ttc{font-size:28px;font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aide{color:var(--doux);font-size:14px;font-weight:400;margin:4px 0 0}
+.erreur{color:var(--alerte);font-weight:600;margin:14px 0 0}
+.erreur:empty{display:none}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.plein img,.photos img{border:1px solid var(--trait)}
+.photos div{position:relative}.photos img{width:104px;height:138px;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
+.photos div button{display:block;width:100%;margin-top:4px;font-size:14px;padding:6px}
+.prise{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.prise label{margin:0;min-height:54px;display:grid;place-items:center;text-align:center;border-radius:10px;background:var(--petrole);color:#fff;cursor:pointer;padding:8px}
+.prise label:focus-within{outline:3px solid var(--vif);outline-offset:2px}
+.prise input{position:absolute;opacity:0;width:1px;height:1px}
+.bas{display:grid;gap:10px;margin-top:20px}
+#zoom{background:#000}#zoom img{width:100%;display:block}#zoom button{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;background:#fff;color:#000}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#toast button{background:none;text-decoration:underline}
+</style></head><body>
+<header><div class="large">
+ <div class="barre"><h1>Mes pleins</h1><button id="bReglages">Réglages</button></div>
+ <div class="mois"><button id="prec" aria-label="Mois précédent">‹</button><strong id="nomMois"></strong><button id="suiv" aria-label="Mois suivant">›</button></div>
+ <div class="compteur"><span>Carburant payé (TTC)</span><span class="num" id="tTTC"></span></div>
+ <div class="compteur tva"><span>TVA à récupérer</span><span class="num" id="tTVA"></span></div>
+ <p class="detail" id="detail"></p>
+</div></header>
+<main class="large">
+ <div class="avis" id="avisInstall" hidden><b>Installe l'application avant de saisir tes pleins.</b><br><span id="txtInstall"></span><br><button id="bInstall" hidden>Installer</button></div>
+ <div class="avis" id="avisSauv" hidden><span id="txtSauv"></span><br><button id="bSauv1">Sauvegarder maintenant</button></div>
+ <ul id="liste"></ul>
+ <h2>Six derniers mois</h2><div class="barres" id="barres"></div>
+ <h2>Envoyer le mois au comptable</h2>
+ <div class="actions"><button id="bPDF">PDF avec les reçus</button><button id="bCSV">Tableau pour Excel</button></div>
+</main>
+<div class="ajout"><div class="large"><button class="fort" id="bAjout">Ajouter un plein</button></div></div>
+
+<dialog id="fiche" aria-labelledby="titreFiche"><form class="large" id="form" novalidate>
+ <div class="barre"><h2 id="titreFiche"></h2><button type="button" data-ferme>Fermer</button></div>
+ <div class="prise"><label>Photographier le reçu<input type="file" id="cam" accept="image/*" capture="environment"></label><label>Choisir une photo<input type="file" id="gal" accept="image/*" multiple></label></div>
+ <div class="photos" id="photos"></div>
+ <label for="ttc">Montant payé TTC (€)</label><input id="ttc" inputmode="decimal" autocomplete="off" placeholder="0,00">
+ <div class="duo"><div><label for="tva">Dont TVA (€)</label><input id="tva" inputmode="decimal" autocomplete="off"></div><div><label for="date">Date</label><input id="date" type="date"></div></div>
+ <p class="aide" id="aideTVA">Calculée à 20 %. Si le reçu indique un autre montant, recopie celui du reçu.</p>
+ <div class="duo"><div><label for="carb">Carburant</label><select id="carb"><option>Gazole<option>Essence<option>E85<option>GNV<option>GPL<option>Électricité</select></div><div><label for="litres">Quantité (L)</label><input id="litres" inputmode="decimal" autocomplete="off" placeholder="facultatif"></div></div>
+ <label for="veh">Véhicule (plaque ou nom)</label><input id="veh" list="lVeh" autocomplete="off" placeholder="facultatif"><datalist id="lVeh"></datalist>
+ <label for="station">Station</label><input id="station" list="lSta" autocomplete="off" placeholder="facultatif"><datalist id="lSta"></datalist>
+ <p class="aide" id="aide150" hidden>Ce plein dépasse 150 € hors taxes : demande une facture complète au nom de l'entreprise, un simple ticket ne suffit pas.</p>
+ <p class="erreur" id="err" role="alert"></p>
+ <div class="bas"><button class="fort" id="bOK">Enregistrer</button><button type="button" id="bSuppr">Supprimer ce plein</button></div>
+</form></dialog>
+
+<dialog id="reglages" aria-labelledby="titreReg"><div class="large">
+ <div class="barre"><h2 id="titreReg">Réglages</h2><button type="button" data-ferme>Fermer</button></div>
+ <label for="nom">Nom ou entreprise</label><input id="nom" autocomplete="organization"><p class="aide">Affiché en haut du PDF.</p>
+ <h2 style="margin-top:26px">Sauvegarde</h2>
+ <p>Les pleins et les photos sont uniquement sur ce téléphone. S'il est perdu ou si l'application est supprimée, seul un fichier de sauvegarde permet de tout retrouver.</p>
+ <div class="bas"><button id="bSauv2">Créer une sauvegarde</button><button id="bRest">Restaurer une sauvegarde</button><input type="file" id="fRest" accept=".json,application/json" hidden></div>
+ <h2 style="margin-top:26px">À savoir sur la TVA</h2>
+ <p>Le calcul est prévu pour des véhicules utilitaires en France : 100 % de la TVA du carburant est comptée. Une entreprise en franchise de TVA ne récupère rien.</p>
+ <p>Garde aussi les reçus papier : la photo sert de trace, elle ne remplace pas l'original. Le montant final est à valider avec le comptable.</p>
+ <div class="bas"><button id="bCgu">Conditions d'utilisation</button></div>
+</div></dialog>
+
+<dialog id="pret" aria-labelledby="titrePret"><div class="large"><div class="barre"><h2 id="titrePret">Fichier prêt</h2><button type="button" data-ferme>Fermer</button></div>
+ <p id="nomFichier" style="overflow-wrap:anywhere"></p><div class="bas"><button class="fort" id="bPartage">Envoyer ou partager</button><button id="bTel">Enregistrer sur l'appareil</button></div></div></dialog>
+<dialog id="zoom" aria-label="Reçu en grand"><button data-ferme>Fermer</button><img alt="Reçu en grand"></dialog>
+<dialog id="cgu" aria-labelledby="titreCgu"><div class="large"><div class="barre"><h2 id="titreCgu">Conditions d'utilisation</h2><button type="button" data-ferme id="fermeCgu">Fermer</button></div>
+ <div id="resume"><p>Avant de commencer, l'essentiel :</p><ul style="list-style:disc;padding-left:1.2em"><li>Les montants de TVA sont des estimations, à faire valider par un comptable.</li><li>Les données restent sur ce téléphone. Fais des sauvegardes, l'auteur ne peut rien récupérer.</li><li>Garde les reçus papier.</li><li>L'application est gratuite et fournie sans garantie. La copier ou la revendre est interdit.</li></ul></div>
+ <div class="bas" id="accord"><button class="fort" id="bAccepte">J'ai lu et j'accepte</button></div>
+ <div id="texteCgu" style="margin-top:22px;overflow-wrap:anywhere"></div></div></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const eur=c=>(c/100).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const deux=n=>String(n).padStart(2,'0');
+const jour=(d=new Date())=>d.getFullYear()+'-'+deux(d.getMonth()+1)+'-'+deux(d.getDate());
+const fr=d=>d.split('-').reverse().join('/');
+const nombre=s=>{s=String(s).replace(/[\s€]/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+const tva20=c=>Math.round(c/6);
+const nomMois=(m,o={month:'long',year:'numeric'})=>new Date(m.slice(0,4),m.slice(5)-1,1).toLocaleDateString('fr-FR',o);
+const decale=(m,n)=>jour(new Date(m.slice(0,4),m.slice(5)-1+n,1)).slice(0,7);
+const somme=l=>l.reduce((a,p)=>({ttc:a.ttc+p.ttc,tva:a.tva+p.tva}),{ttc:0,tva:0});
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+
+// Base de données locale : "pleins" (fiches) et "photos" (images des reçus)
+let base,pleins=[],mois=jour().slice(0,7);
+const ouvre=()=>new Promise((ok,ko)=>{const r=indexedDB.open('mes-pleins',1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore('pleins',{keyPath:'id'});r.result.createObjectStore('photos',{keyPath:'id'}).createIndex('plein','plein')};
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const lit=(st,f)=>new Promise((ok,ko)=>{const r=f(base.transaction(st).objectStore(st));r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const ecrit=f=>new Promise((ok,ko)=>{const t=base.transaction(['pleins','photos'],'readwrite');t.oncomplete=()=>ok();t.onabort=t.onerror=()=>ko(t.error);f(t.objectStore('pleins'),t.objectStore('photos'))});
+const photosDe=id=>lit('photos',s=>s.index('plein').getAll(id)).then(l=>l.sort((a,b)=>a.n-b.n));
+const recharge=async()=>{pleins=(await lit('pleins',s=>s.getAll())).sort((a,b)=>b.date.localeCompare(a.date)||b.cree-a.cree);dessine()};
+const duMois=m=>pleins.filter(p=>p.date.startsWith(m));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+
+function dessine(){
+ const l=duMois(mois),s=somme(l),sans=l.filter(p=>!p.nb).length;
+ $('nomMois').textContent=nomMois(mois);$('tTTC').textContent=eur(s.ttc);$('tTVA').textContent=eur(s.tva);
+ $('suiv').disabled=mois>=jour().slice(0,7);
+ $('detail').textContent=`${eur(s.ttc-s.tva)} hors taxes, ${l.length} plein${l.length>1?'s':''}${sans?`, ${sans} sans photo`:''}`;
+ $('liste').innerHTML=l.map(p=>`<li><button class="plein" data-id="${esc(p.id)}">${p.mini?`<img alt="Reçu" src="${esc(p.mini)}">`:'<span class="vide">Sans photo</span>'}<span><b>${esc(fr(p.date))}</b><small>${[p.carb,p.station,p.veh].filter(Boolean).map(esc).join(', ')}</small></span><span class="d"><b class="num">${eur(p.ttc)}</b><small class="num">TVA ${eur(p.tva)}</small></span></button></li>`).join('')||'<li class="rien">Aucun plein ce mois-ci. Appuie sur « Ajouter un plein » et prends le reçu en photo.</li>';
+ const ms=[-5,-4,-3,-2,-1,0].map(n=>decale(jour().slice(0,7),n)),t=ms.map(m=>somme(duMois(m)).ttc),max=Math.max(...t,1);
+ $('barres').innerHTML=ms.map((m,i)=>`<button data-m="${m}"${m===mois?' aria-current="true"':''} aria-label="${esc(nomMois(m))}, ${eur(t[i])}"><span class="num">${Math.round(t[i]/100).toLocaleString('fr-FR')} €</span><i style="height:${t[i]/max*70}px"></i><span>${esc(nomMois(m,{month:'short'}))}</span></button>`).join('');
+ $('bPDF').disabled=$('bCSV').disabled=!l.length;
+ for(const [d,k] of [['lVeh','veh'],['lSta','station']])$(d).innerHTML=[...new Set(pleins.map(p=>p[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('');
+ const sv=Number(ls.get('sauvegarde')||0),vieux=pleins.length&&Date.now()-(sv||Math.min(...pleins.map(p=>p.cree)))>30*864e5;
+ $('avisSauv').hidden=!vieux;$('txtSauv').textContent=sv?'Ta dernière sauvegarde a plus de 30 jours.':'Tes reçus ne sont pas encore sauvegardés ailleurs que sur ce téléphone.';
+}
+let minuteur;
+function toast(t,annule){$('toast').hidden=false;$('toast').firstElementChild.textContent=t;const b=$('toast').lastElementChild;b.hidden=!annule;b.onclick=()=>{$('toast').hidden=true;annule()};clearTimeout(minuteur);minuteur=setTimeout(()=>$('toast').hidden=true,annule?8000:3500)}
+const echec=e=>{console.error(e);toast(e?.name==='QuotaExceededError'?"Mémoire du téléphone pleine : rien n'a été enregistré.":"Une erreur est survenue, rien n'a été modifié.")};
+
+// Photo réduite à 1600 px pour rester lisible sans remplir le téléphone
+async function reduit(f){
+ const u=URL.createObjectURL(f);
+ try{const im=new Image();im.src=u;await im.decode();
+  const rend=(max,q)=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return [c,q]};
+  const [c,q]=rend(1600,.75),b=await new Promise(r=>c.toBlob(r,'image/jpeg',q)),[m]=rend(180);
+  return {id:uid(),w:c.width,h:c.height,data:await b.arrayBuffer(),mini:m.toDataURL('image/jpeg',.7)};
+ }finally{URL.revokeObjectURL(u)}
+}
+let cours,phs=[],tvaMain=false,doublonVu='',urls=[],enPhoto=0;
+const CH=['ttc','tva','date','carb','litres','veh','station'];
+const url=p=>{const u=URL.createObjectURL(new Blob([p.data],{type:'image/jpeg'}));urls.push(u);return u};
+function dessinePhotos(){urls.forEach(URL.revokeObjectURL);urls=[];$('photos').innerHTML=phs.map((p,i)=>`<div><img alt="Reçu ${i+1}" src="${url(p)}" data-z="${i}"><button type="button" data-r="${i}">Retirer</button></div>`).join('')}
+const brouillon=()=>{if(!cours)ls.set('brouillon',JSON.stringify({tvaMain,v:CH.map(i=>$(i).value)}))};
+const champ=c=>(c/100).toFixed(2).replace('.',',');
+async function fiche(p){
+ cours=p||null;$('err').textContent='';doublonVu='';phs=p?await photosDe(p.id):[];
+ $('titreFiche').textContent=p?'Modifier le plein':'Nouveau plein';$('bSuppr').hidden=!p;
+ const d=pleins[0]||{};let v=['','',jour(),d.carb||'Gazole','',d.veh||'',''];tvaMain=!!p;
+ if(p)v=[champ(p.ttc),champ(p.tva),p.date,p.carb,p.litres?String(p.litres).replace('.',','):'',p.veh,p.station];
+ else try{const b=JSON.parse(ls.get('brouillon'));if(b&&b.v[0]){v=b.v;tvaMain=b.tvaMain}}catch{}
+ CH.forEach((c,i)=>$(c).value=v[i]);aide();dessinePhotos();$('date').max=jour();if(!$('fiche').open)$('fiche').showModal();$('fiche').scrollTop=0;
+}
+function aide(){const c=Math.round(nombre($('ttc').value)*100),t=Math.round(nombre($('tva').value)*100);$('aide150').hidden=!(c-(t||0)>15000)}
+$('form').oninput=e=>{
+ if(e.target.type==='file')return;
+ if(e.target.id==='tva')tvaMain=$('tva').value.trim()!=='';
+ if(e.target.id==='ttc'&&!tvaMain){const n=nombre($('ttc').value);$('tva').value=n>=0?champ(tva20(Math.round(n*100))):''}
+ aide();brouillon()};
+for(const i of ['cam','gal'])$(i).onchange=async e=>{const fs=[...e.target.files];e.target.value='';const pour=cours;enPhoto++;$('bOK').disabled=true;$('err').textContent='';
+ for(const f of fs)try{const r=await reduit(f);if(pour===cours)phs.push(r)}catch{$('err').textContent="Cette image n'a pas pu être lue. Reprends la photo."}
+ if(!--enPhoto)$('bOK').disabled=false;dessinePhotos()};
+$('photos').onclick=e=>{const {z,r}=e.target.dataset;if(z){$('zoom').querySelector('img').src=e.target.src;$('zoom').showModal()}if(r){phs.splice(r,1);dessinePhotos()}};
+$('form').onsubmit=async e=>{e.preventDefault();if($('bOK').disabled)return;
+ const ttc=Math.round(nombre($('ttc').value)*100),tva=Math.round(nombre($('tva').value)*100),q=$('litres').value.trim(),date=$('date').value,er=t=>{$('err').textContent=t;$('err').scrollIntoView({block:'center'})};
+ if(!(ttc>0))return er('Indique le montant payé, par exemple 85,40.');
+ if(!(tva>=0))return er('Indique le montant de TVA (0 si le reçu n\'en a pas).');
+ if(tva>tva20(ttc)+2)return er(`La TVA ne peut pas dépasser ${eur(tva20(ttc))} pour ce montant (20 %).`);
+ if(!date||date>jour())return er('Vérifie la date du plein.');
+ if(q&&!(nombre(q)>0))return er('La quantité doit être un nombre, par exemple 52,3.');
+ const cle=date+ttc;if(doublonVu!==cle&&pleins.some(p=>p.id!==cours?.id&&p.date===date&&p.ttc===ttc)){doublonVu=cle;return er('Un plein du même montant existe déjà à cette date. Appuie encore sur Enregistrer si ce sont bien deux pleins différents.')}
+ const p={id:cours?.id||uid(),cree:cours?.cree||Date.now(),ttc,tva,date,carb:$('carb').value,litres:q?nombre(q):null,veh:$('veh').value.trim(),station:$('station').value.trim(),nb:phs.length,mini:phs[0]?.mini||''};
+ $('bOK').disabled=true;
+ try{const av=cours?(await photosDe(p.id)).map(x=>x.id):[];
+  await ecrit((a,b)=>{av.forEach(i=>b.delete(i));a.put(p);phs.forEach((x,n)=>b.put({...x,plein:p.id,n}))});
+  if(!cours)ls.set('brouillon',null);mois=date.slice(0,7);$('fiche').close();await recharge();toast('Plein enregistré.');navigator.storage?.persist?.().catch(()=>{});
+ }catch(x){echec(x);er("L'enregistrement a échoué. Vérifie la place libre sur le téléphone.")}finally{$('bOK').disabled=false}};
+$('bSuppr').onclick=async()=>{try{const p=cours,ph=await photosDe(p.id);await ecrit((a,b)=>{a.delete(p.id);ph.forEach(x=>b.delete(x.id))});$('fiche').close();await recharge();
+ toast('Plein supprimé.',async()=>{try{await ecrit((a,b)=>{a.put(p);ph.forEach(x=>b.put(x))});await recharge()}catch(x){echec(x)}})}catch(x){echec(x)}};
+
+// PDF du mois, écrit sans bibliothèque externe : tableau puis photos des reçus
+const cp={0x20ac:128,0x2019:146,0x0153:156,0x0152:140,0x2013:150};
+const oct=s=>Uint8Array.from([...String(s)].map(c=>{const n=c.codePointAt(0);return n===0x202f||n===0xa0?32:n<256?n:cp[n]||63}));
+const larg=(s,t)=>[...s].reduce((a,c)=>a+(/[\s,.]/.test(c)?278:556),0)*t/1000;
+async function pdf(m){
+ const l=duMois(m).slice().reverse(),s=somme(l),ob=[],pg=[],H=842;let x='';
+ const obj=(...p)=>ob.push(p);
+ const T=(t,X,Y,z=10,g=0,dr=0)=>{t=String(t).replace(/[\u202f\u00a0]/g,' ');if(dr)X-=larg(t,z);x+=`BT /F${g?2:1} ${z} Tf ${X.toFixed(1)} ${Y} Td (${t.replace(/[\\()]/g,'\\$&').replace(/[\r\n]/g,' ')}) Tj ET\n`};
+ const page=(imgs=[])=>{pg.push([x,imgs]);x=''};
+ const tete=()=>{T('Date',40,Y,9,1);T('Carburant',100,Y,9,1);T('Station / véhicule',165,Y,9,1);T('HT',378,Y,9,1);T('TVA',450,Y,9,1);T('TTC',535,Y,9,1);x+=`0.6 w 40 ${Y-5} m 555 ${Y-5} l S\n`;Y-=20};
+ let Y=H-55;T('Dépenses de carburant, '+nomMois(m),40,Y,17,1);Y-=20;if(ls.get('nom')){T(ls.get('nom'),40,Y,11);Y-=18}
+ Y-=8;T('Total TTC : '+eur(s.ttc),40,Y,12,1);T('Total HT : '+eur(s.ttc-s.tva),220,Y,12,1);T('TVA à récupérer : '+eur(s.tva),385,Y,12,1);Y-=32;tete();
+ for(const [i,p] of l.entries()){if(Y<60){page();Y=H-55;tete()}
+  let d=[p.station,p.veh].filter(Boolean).join(' / ');if(d.length>32)d=d.slice(0,31)+'.';
+  T(fr(p.date),40,Y);T(p.carb,100,Y);T(d,165,Y,9);T(eur(p.ttc-p.tva),392,Y,10,0,1);T(eur(p.tva),472,Y,10,0,1);T(eur(p.ttc),555,Y,10,0,1);Y-=17}
+ T('TVA comptée à 100 % (véhicules utilitaires). À valider par le comptable.',40,40,8);page();
+ for(const p of l)for(const f of await photosDe(p.id)){T(`Reçu du ${fr(p.date)} : ${eur(p.ttc)} TTC, dont TVA ${eur(p.tva)}`,40,H-45,12,1);if(p.station||p.veh)T([p.station,p.veh].filter(Boolean).join(' / '),40,H-62,10);
+  const k=Math.min(515/f.w,(H-120)/f.h),w=f.w*k,h=f.h*k;x+=`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${((595-w)/2).toFixed(1)} ${(H-75-h).toFixed(1)} cm /I Do Q\n`;page([f])}
+ obj('<</Type/Catalog/Pages 2 0 R>>');obj('');obj('<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>');obj('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>');
+ const kids=[];for(const [c,[f]] of pg){let im='';if(f){obj(`<</Type/XObject/Subtype/Image/Width ${f.w}/Height ${f.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${f.data.byteLength}>>\nstream\n`,new Uint8Array(f.data),'\nendstream');im=`/XObject<</I ${ob.length} 0 R>>`}
+  const b=oct(c);obj(`<</Length ${b.length}>>\nstream\n`,b,'\nendstream');obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${ob.length} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${im}>>>>`);kids.push(ob.length+' 0 R')}
+ ob[1]=[`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`];
+ const parts=[],off=[];let n=0;const put=p=>{const b=typeof p==='string'?oct(p):p;parts.push(b);n+=b.length};
+ put('%PDF-1.4\n');ob.forEach((o,i)=>{off.push(n);put(`${i+1} 0 obj\n`);o.forEach(put);put('\nendobj\n')});
+ const xr=n;put(`xref\n0 ${ob.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+function csv(m){const l=duMois(m).slice().reverse(),s=somme(l),t=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ return new Blob(['\ufeff'+[['Date','Véhicule','Station','Carburant','Quantité','HT','TVA','TTC','Photo du reçu'].join(';'),...l.map(p=>[fr(p.date),t(p.veh),t(p.station),p.carb,p.litres?String(p.litres).replace('.',','):'',champ(p.ttc-p.tva),champ(p.tva),champ(p.ttc),p.nb?'oui':'non'].join(';')),['Total','','','','',champ(s.ttc-s.tva),champ(s.tva),champ(s.ttc),''].join(';')].join('\r\n')],{type:'text/csv'})}
+
+// Fichiers : partage du téléphone ou enregistrement
+let fichier,estSauv;
+// Version Android (APK) : le fichier passe par l'application, morceau par morceau
+const appli=window.AndroidApp;
+async function versAndroid(partage){try{appli.debut(fichier.name,fichier.type);for(let i=0;i<fichier.size;i+=393216)appli.morceau(await b64(fichier.slice(i,i+393216)));appli.fin(partage)}catch(e){echec(e)}}
+window.finAndroid=ok=>{if(ok)fini();else toast("Le fichier n'a pas été enregistré.")};
+window.retourAndroid=()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d?.id==='cgu'&&!accepte())return false;if(d)d.close();return !!d};
+function pret(b,nom,sv=false){fichier=new File([b],nom,{type:b.type});estSauv=sv;$('nomFichier').textContent=`${nom} (${(b.size/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})} Mo)`;$('bPartage').hidden=!appli&&!navigator.canShare?.({files:[fichier]});$('pret').showModal()}
+const fini=()=>{if(estSauv)ls.set('sauvegarde',Date.now());$('pret').close();dessine()};
+$('bPartage').onclick=async()=>{if(appli)return versAndroid(true);try{await navigator.share({files:[fichier]});fini()}catch(e){if(e.name!=='AbortError')toast('Le partage a échoué. Essaie « Enregistrer sur l\'appareil ».')}};
+$('bTel').onclick=()=>{if(appli)return versAndroid(false);const a=document.createElement('a'),u=URL.createObjectURL(fichier);a.href=u;a.download=fichier.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);fini()};
+$('bPDF').onclick=async()=>{$('bPDF').disabled=true;try{pret(await pdf(mois),`carburant-${mois}.pdf`)}catch(e){echec(e)}finally{$('bPDF').disabled=false}};
+$('bCSV').onclick=()=>pret(csv(mois),`carburant-${mois}.csv`);
+const b64=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(new Blob([b]))});
+async function sauve(){try{const ids=await lit('photos',s=>s.getAllKeys()),parts=[`{"format":"mes-pleins","version":1,"nom":${JSON.stringify(ls.get('nom')||'')},"pleins":${JSON.stringify(pleins)},"photos":[`];
+ for(const [i,id] of ids.entries()){const p=await lit('photos',s=>s.get(id));parts.push(new Blob([(i?',':'')+JSON.stringify({...p,data:await b64(p.data)})]))}
+ parts.push(']}');pret(new Blob(parts,{type:'application/json'}),`mes-pleins-sauvegarde-${jour()}.json`,true)}catch(e){echec(e)}}
+$('bSauv1').onclick=$('bSauv2').onclick=sauve;
+$('bRest').onclick=()=>$('fRest').click();
+$('fRest').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;
+ try{d=JSON.parse(await f.text());if(d.format!=='mes-pleins'||!d.pleins.every(p=>typeof p.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.date)&&Number.isInteger(p.ttc)&&Number.isInteger(p.tva)))throw 0;d.photos.forEach(p=>p.data=Uint8Array.from(atob(p.data),c=>c.charCodeAt(0)).buffer)}catch{return toast("Ce fichier n'est pas une sauvegarde de l'application.")}
+ try{const deja=new Set(pleins.map(p=>p.id)),n=d.pleins.filter(p=>!deja.has(p.id));await ecrit((a,b)=>{n.forEach(p=>a.put(p));d.photos.filter(p=>!deja.has(p.plein)).forEach(p=>b.put(p))});
+ if(d.nom&&!ls.get('nom')){ls.set('nom',d.nom);$('nom').value=d.nom}await recharge();$('reglages').close();toast(`${n.length} plein(s) restauré(s).`)}catch(x){echec(x)}};
+
+$('bAjout').onclick=()=>fiche().catch(echec);
+$('liste').onclick=e=>{const b=e.target.closest('[data-id]');if(b)fiche(pleins.find(p=>p.id===b.dataset.id)).catch(echec)};
+$('barres').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mois=b.dataset.m;dessine();scrollTo(0,0)}};
+$('prec').onclick=()=>{mois=decale(mois,-1);dessine()};$('suiv').onclick=()=>{mois=decale(mois,1);dessine()};
+$('bReglages').onclick=()=>$('reglages').showModal();
+$('nom').value=ls.get('nom')||'';$('nom').oninput=e=>ls.set('nom',e.target.value.trim());
+document.querySelectorAll('[data-ferme]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+// Conditions d'utilisation : changer VCGU pour redemander l'accord après une modification importante
+const VCGU='2026-12-26';let vu=false;
+const accepte=()=>vu||ls.get('cgu')===VCGU;
+async function cgu(){const ok=accepte();$('fermeCgu').hidden=!ok;$('accord').hidden=$('resume').hidden=ok;$('cgu').showModal();
+ try{const d=new DOMParser().parseFromString(await(await fetch('../conditions.html')).text(),'text/html');$('texteCgu').replaceChildren(...d.getElementById('texte').childNodes);$('texteCgu').querySelectorAll('a').forEach(a=>a.target='_blank')}
+ catch{$('texteCgu').textContent='Le texte complet est sur la page mes-pleins.github.io/conditions.html.'}}
+$('cgu').oncancel=e=>{if(!accepte())e.preventDefault()};
+$('cgu').onclose=()=>{if(!accepte())$('cgu').showModal()};
+$('bAccepte').onclick=()=>{vu=true;ls.set('cgu',VCGU);$('cgu').close()};
+$('bCgu').onclick=cgu;if(!accepte())cgu();
+
+// Installation sur l'écran d'accueil
+const installee=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(!installee&&location.protocol==='https:'){
+ if(/iPhone|iPad/.test(navigator.userAgent)){$('avisInstall').hidden=false;$('txtInstall').textContent="Dans Safari, appuie sur Partager puis « Sur l'écran d'accueil ». Ouvre ensuite l'application depuis son icône."}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('avisInstall').hidden=$('bInstall').hidden=false;$('txtInstall').textContent="Elle s'ouvrira depuis son icône, même sans réseau.";$('bInstall').onclick=()=>{e.prompt();$('avisInstall').hidden=true}});
+}
+if(!appli&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register("../sw.js").catch(()=>{});
+ouvre().then(b=>{base=b;return recharge()}).catch(e=>{console.error(e);dessine();$('bAjout').disabled=true;toast("Le stockage est bloqué dans ce navigateur (navigation privée ?). L'application ne peut pas enregistrer.")});
+}
+</script></body></html>
